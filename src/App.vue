@@ -2,9 +2,7 @@
   <div id="app">
     <SiteHeader />
     <main id="main-content">
-      <HeroSection />
-      <FeatureBlocks />
-      <LearnDiscover />
+      <router-view />
     </main>
     <SiteFooter />
 
@@ -16,9 +14,6 @@
 <script setup lang="ts">
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
-import HeroSection from './components/HeroSection.vue'
-import FeatureBlocks from './components/FeatureBlocks.vue'
-import LearnDiscover from './components/LearnDiscover.vue'
 </script>
 
 <style>

@@ -13,22 +13,29 @@
         <a
           href="#"
           class="nav-link"
-          :class="{ 'is-active': isAtTop }"
-          :aria-current="isAtTop ? 'true' : undefined"
+          :class="{ 'is-active': isHome && isAtTop }"
+          :aria-current="isHome && isAtTop ? 'true' : undefined"
           @click="goHome"
         >Home</a>
         <a
           v-for="section in sections"
           :key="section.id"
-          :href="`#${section.id}`"
+          :href="isHome ? `#${section.id}` : `/#${section.id}`"
           class="nav-link"
           :class="[
-            { 'is-active': !isAtTop && activeSection === section.id },
+            { 'is-active': isHome && !isAtTop && activeSection === section.id },
             section.kind === 'sub' ? 'nav-link--sub' : '',
           ]"
-          :aria-current="!isAtTop && activeSection === section.id ? 'true' : undefined"
-          @click="mobileMenuOpen = false"
+          :aria-current="isHome && !isAtTop && activeSection === section.id ? 'true' : undefined"
+          @click="(e) => goToSection(section.id, e)"
         >{{ section.label }}</a>
+        <router-link
+          to="/blog"
+          class="nav-link"
+          :class="{ 'is-active': isBlog }"
+          :aria-current="isBlog ? 'true' : undefined"
+          @click="mobileMenuOpen = false"
+        >Blog</router-link>
       </nav>
 
       <div class="header-actions">
@@ -67,8 +74,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useScrollSpy } from '../composables/useScrollSpy'
+
+const route = useRoute()
+const router = useRouter()
+const isHome = computed(() => route.path === '/')
+const isBlog = computed(() => route.path === '/blog')
 
 // "Why" jumps to the section, then numbered sub-links per frame.
 // Each numbered link scrolls to its specific Why · NN article.
@@ -90,14 +103,31 @@ function onScroll() {
   isAtTop.value = window.scrollY < 80
 }
 
-function goHome(e: MouseEvent) {
+async function goHome(e: MouseEvent) {
   e.preventDefault()
   mobileMenuOpen.value = false
+  // From another route (e.g. /blog), return home first, then scroll.
+  if (!isHome.value) {
+    await router.push('/')
+    await nextTick()
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' })
   // Drop the trailing `#` from the URL.
   if (history.replaceState) {
     history.replaceState(null, '', window.location.pathname + window.location.search)
   }
+}
+
+// Section links are homepage anchors. From another route, navigate home first
+// and then scroll to the target (scroll-padding-top keeps it below the header).
+async function goToSection(id: string, e: MouseEvent) {
+  e.preventDefault()
+  mobileMenuOpen.value = false
+  if (!isHome.value) {
+    await router.push('/')
+    await nextTick()
+  }
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 }
 
 onMounted(() => {
