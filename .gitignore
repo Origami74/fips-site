@@ -5,3 +5,9 @@ node_modules/
 dist/
 .vite/
 .vite-ssg-temp/
+
+.agents
+.claude
+.goose
+.nsite
+skills-lock.json
