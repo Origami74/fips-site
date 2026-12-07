@@ -46,6 +46,17 @@
             </svg>
             Discover peers
           </a>
+          <a
+            href="https://github.com/Origami74/awesome-fips"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta cta--ghost cta--awesome"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/>
+            </svg>
+            Awesome FIPS
+          </a>
         </div>
       </div>
 
@@ -128,7 +139,7 @@ import HeroBackgroundMesh from './HeroBackgroundMesh.vue'
   margin: 0;
 }
 
-/* CTAs — three equal-weight ghost buttons. Each has its own accent colour
+/* CTAs — four equal-weight ghost buttons. Each has its own accent colour
  * surfaced through the icon and the bottom-edge underline on hover. */
 .hero-ctas {
   display: flex;
@@ -173,6 +184,7 @@ import HeroBackgroundMesh from './HeroBackgroundMesh.vue'
 .cta--learn { --accent: var(--color-fmp-border); }
 .cta--docs { --accent: var(--accent-gold); }
 .cta--discover { --accent: var(--color-app-border); }
+.cta--awesome { --accent: var(--color-fsp-border); }
 
 /* Scroll hint */
 .hero-scroll-hint {

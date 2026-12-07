@@ -143,7 +143,7 @@ onUnmounted(() => {
 <style scoped>
 .site-header {
   position: fixed;
-  top: 0;
+  top: var(--banner-height, 0px);
   left: 0;
   right: 0;
   z-index: 200;
@@ -339,7 +339,7 @@ onUnmounted(() => {
     gap: 0;
     background-color: var(--bg-page);
     border-bottom: 1px solid var(--border-subtle);
-    padding: var(--space-sm) var(--space-lg);
+    padding: var(--space-sm) var(--space-md);
     pointer-events: none;
     opacity: 0;
     transform: translateY(-8px);
@@ -363,12 +363,29 @@ onUnmounted(() => {
     border-bottom: none;
   }
 
+  /* Drop the desktop tuck-in (negative margin) and indent under "Why". */
+  .nav-link--sub {
+    margin-left: 0;
+    padding-left: var(--space-md);
+    font-size: 0.875rem;
+  }
+
   .nav-link::after {
     display: none;
   }
 
   .mobile-toggle {
     display: flex;
+  }
+
+  /* Nav is absolutely positioned here, so nothing pushes the actions right. */
+  .header-actions {
+    margin-left: auto;
+  }
+
+  /* Tighter side gutters on phones; dropdown matches so rows line up. */
+  .header-inner {
+    padding: 0 var(--space-md);
   }
 
   .action-link span {

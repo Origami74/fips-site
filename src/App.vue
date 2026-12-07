@@ -1,5 +1,6 @@
 <template>
   <div id="app">
+    <SiteBanner />
     <SiteHeader />
     <main id="main-content">
       <router-view />
@@ -12,6 +13,7 @@
 </template>
 
 <script setup lang="ts">
+import SiteBanner from './components/SiteBanner.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 </script>
@@ -24,6 +26,7 @@ import SiteFooter from './components/SiteFooter.vue'
 <style scoped>
 #app {
   min-height: 100vh;
+  padding-top: var(--banner-height, 0px);
   display: flex;
   flex-direction: column;
 }
